@@ -7,7 +7,7 @@ on:
         description: The GitVersion version to install
         required: false
         type: string
-        default: 6.8.x
+        default: 7.0.x
 
     outputs:
       next_version:
@@ -31,13 +31,13 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
 
       - name: Install GitVersion
-        uses: gittools/actions/gitversion/setup@v4
+        uses: gittools/actions/gitversion/setup@v5
         with:
           versionSpec: ${{ inputs.versionSpec }}
 
       - name: Determine Version
         id: gitversion
-        uses: gittools/actions/gitversion/execute@v4
+        uses: gittools/actions/gitversion/execute@v5
 
       - name: Output the determined version
         run: |
